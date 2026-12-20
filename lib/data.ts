@@ -8,14 +8,16 @@ export interface Book {
   lang?: "my" | "en"; // source Wikipedia; absent = Burmese
 }
 
-export interface Hall {
+export interface Category {
   id: string;
   name: string;
   books: Book[];
 }
 
-export const HALLS: Hall[] = raw.halls as Hall[];
-export const TOTAL_BOOKS = HALLS.reduce((n, h) => n + h.books.length, 0);
+// One open library room; each category is a shelf section in it.
+// (data/books.json still uses the "halls" key written by the fetch scripts.)
+export const CATEGORIES: Category[] = raw.halls as Category[];
+export const TOTAL_BOOKS = CATEGORIES.reduce((n, c) => n + c.books.length, 0);
 
 export function wikiUrl(book: Book): string {
   const host = book.lang === "en" ? "en.wikipedia.org" : "my.wikipedia.org";

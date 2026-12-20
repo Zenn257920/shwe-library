@@ -6,7 +6,7 @@ import { parseBlocks, paginate, myNum, type Block } from "@/lib/paginate";
 
 interface Props {
   book: Book;
-  hallName: string;
+  categoryName: string;
   onClose: () => void;
 }
 
@@ -47,7 +47,7 @@ function PageContent({ blocks, pageNo }: { blocks: Block[]; pageNo: number }) {
   );
 }
 
-export default function BookReader({ book, hallName, onClose }: Props) {
+export default function BookReader({ book, categoryName, onClose }: Props) {
   const [text, setText] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [metrics, setMetrics] = useState(pageMetrics);
@@ -80,11 +80,11 @@ export default function BookReader({ book, hallName, onClose }: Props) {
   const pages = useMemo(() => {
     if (!text) return [];
     return paginate(
-      parseBlocks(book.title, hallName, text, sourceLabel(book)),
+      parseBlocks(book.title, categoryName, text, sourceLabel(book)),
       metrics.charsPerLine,
       metrics.linesPerPage
     );
-  }, [text, book, hallName, metrics]);
+  }, [text, book, categoryName, metrics]);
 
   const perView = metrics.spread ? 2 : 1;
   const viewCount = Math.max(1, Math.ceil(pages.length / perView));

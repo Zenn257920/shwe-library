@@ -1,37 +1,36 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HALLS, TOTAL_BOOKS, type Book } from "@/lib/data";
+import { CATEGORIES, TOTAL_BOOKS, type Book } from "@/lib/data";
 import BookReader from "@/components/BookReader";
 import { createLibrary, type LibraryHandle } from "@/lib/scene";
 
 interface OpenBook {
   book: Book;
-  hallName: string;
+  categoryName: string;
 }
+
+const MM_DIGITS = ["၀", "၁", "၂", "၃", "၄", "၅", "၆", "၇", "၈", "၉"];
+const mmNum = (n: number) => String(n).replace(/\d/g, (d) => MM_DIGITS[Number(d)]);
 
 export default function Library() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const libRef = useRef<LibraryHandle | null>(null);
   const [entered, setEntered] = useState(false);
-  const [hallId, setHallId] = useState(HALLS[0].id);
+  // Spawn faces the programming island, so that section starts active.
+  const [categoryId, setCategoryId] = useState("programming");
   const [hover, setHover] = useState<string | null>(null);
   const [open, setOpen] = useState<OpenBook | null>(null);
   const [catalogue, setCatalogue] = useState(false);
   const [query, setQuery] = useState("");
-  const hallIdRef = useRef(hallId);
-  hallIdRef.current = hallId;
 
   useEffect(() => {
     let disposed = false;
     let lib: LibraryHandle | null = null;
     if (!canvasRef.current) return;
-    createLibrary(canvasRef.current, {
+    createLibrary(canvasRef.current, CATEGORIES, {
       onHover: setHover,
-      onPick: (book) => {
-        const hall = HALLS.find((h) => h.id === hallIdRef.current);
-        setOpen({ book, hallName: hall?.name ?? "" });
-      },
+      onPick: (book, categoryName) => setOpen({ book, categoryName }),
     }).then((handle) => {
       if (disposed) {
         handle.dispose();
@@ -39,8 +38,6 @@ export default function Library() {
       }
       lib = handle;
       libRef.current = handle;
-      const hall = HALLS.find((h) => h.id === hallIdRef.current) ?? HALLS[0];
-      handle.setHall(hall.books);
     });
     return () => {
       disposed = true;
@@ -49,26 +46,25 @@ export default function Library() {
     };
   }, []);
 
-  const switchHall = (id: string) => {
-    setHallId(id);
-    const hall = HALLS.find((h) => h.id === id);
-    if (hall) libRef.current?.setHall(hall.books);
+  // Selecting a category glides the camera to that shelf section.
+  const selectCategory = (id: string) => {
+    setCategoryId(id);
+    libRef.current?.focusCategory(id);
   };
 
 
   const results = useMemo(() => {
     const q = query.trim();
-    const all = HALLS.flatMap((h) => h.books.map((book) => ({ book, hall: h })));
+    const all = CATEGORIES.flatMap((c) => c.books.map((book) => ({ book, category: c })));
     if (!q) return all;
     return all.filter(({ book }) => book.title.includes(q));
   }, [query]);
 
-  const jumpTo = (book: Book, hallIdTarget: string, hallName: string) => {
+  const jumpTo = (book: Book, categoryIdTarget: string, categoryName: string) => {
     setCatalogue(false);
-    if (hallIdTarget !== hallId) switchHall(hallIdTarget);
-    // Let the hall rebuild, then walk the camera to the book.
-    requestAnimationFrame(() => libRef.current?.focusBook(book.title));
-    setOpen({ book, hallName });
+    setCategoryId(categoryIdTarget);
+    libRef.current?.focusBook(book.title);
+    setOpen({ book, categoryName });
   };
 
   // Joystick
@@ -113,7 +109,7 @@ export default function Library() {
           <div className="sub">မြန်မာ Wikipedia စာအုပ်များ</div>
           <button onClick={() => setEntered(true)}>ဝင်မည်</button>
           <div className="count">
-            hall {HALLS.length} ခု · စာအုပ် {TOTAL_BOOKS} အုပ်
+            စင် {mmNum(CATEGORIES.length)} စင် · စာအုပ် {mmNum(TOTAL_BOOKS)} အုပ်
           </div>
         </div>
       )}
@@ -122,14 +118,14 @@ export default function Library() {
         <>
           <div className="topbar">
             <div className="brand">ရွှေစာကြည့်တိုက်</div>
-            <div className="halls">
-              {HALLS.map((h) => (
+            <div className="categories">
+              {CATEGORIES.map((c) => (
                 <button
-                  key={h.id}
-                  className={h.id === hallId ? "active" : ""}
-                  onClick={() => switchHall(h.id)}
+                  key={c.id}
+                  className={c.id === categoryId ? "active" : ""}
+                  onClick={() => selectCategory(c.id)}
                 >
-                  {h.name}
+                  {c.name}
                 </button>
               ))}
             </div>
@@ -158,7 +154,7 @@ export default function Library() {
       )}
 
       {open && (
-        <BookReader book={open.book} hallName={open.hallName} onClose={() => setOpen(null)} />
+        <BookReader book={open.book} categoryName={open.categoryName} onClose={() => setOpen(null)} />
       )}
 
       {catalogue && (
@@ -175,14 +171,14 @@ export default function Library() {
             </button>
           </div>
           <div className="list">
-            {results.map(({ book, hall }) => (
+            {results.map(({ book, category }) => (
               <button
-                key={hall.id + book.title}
+                key={category.id + book.title}
                 className="item"
-                onClick={() => jumpTo(book, hall.id, hall.name)}
+                onClick={() => jumpTo(book, category.id, category.name)}
               >
                 <div className="t">{book.title}</div>
-                <div className="h">{hall.name}</div>
+                <div className="h">{category.name}</div>
               </button>
             ))}
             {results.length === 0 && <div className="empty">မတွေ့ပါ</div>}

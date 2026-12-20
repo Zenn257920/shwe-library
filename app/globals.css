@@ -94,7 +94,7 @@ canvas.library-canvas {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
   white-space: nowrap;
 }
-.halls {
+.categories {
   display: flex;
   gap: 6px;
   overflow-x: auto;
@@ -102,10 +102,10 @@ canvas.library-canvas {
   pointer-events: auto;
   padding: 2px;
 }
-.halls::-webkit-scrollbar {
+.categories::-webkit-scrollbar {
   display: none;
 }
-.halls button {
+.categories button {
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -118,7 +118,7 @@ canvas.library-canvas {
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
-.halls button.active {
+.categories button.active {
   background: #7a1f1f;
   border-color: #c9a227;
   color: #ffe9b8;
