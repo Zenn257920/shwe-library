@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HALLS, TOTAL_BOOKS, wikiUrl, fetchLiveExtract, type Book } from "@/lib/data";
+import { HALLS, TOTAL_BOOKS, type Book } from "@/lib/data";
+import BookReader from "@/components/BookReader";
 import { createLibrary, type LibraryHandle } from "@/lib/scene";
 
 interface OpenBook {
@@ -16,7 +17,6 @@ export default function Library() {
   const [hallId, setHallId] = useState(HALLS[0].id);
   const [hover, setHover] = useState<string | null>(null);
   const [open, setOpen] = useState<OpenBook | null>(null);
-  const [liveText, setLiveText] = useState<string | null>(null);
   const [catalogue, setCatalogue] = useState(false);
   const [query, setQuery] = useState("");
   const hallIdRef = useRef(hallId);
@@ -55,18 +55,6 @@ export default function Library() {
     if (hall) libRef.current?.setHall(hall.books);
   };
 
-  // Enhance reader with live extract when Wikipedia is reachable.
-  useEffect(() => {
-    setLiveText(null);
-    if (!open) return;
-    let cancelled = false;
-    fetchLiveExtract(open.book.title).then((text) => {
-      if (!cancelled && text && text.length > open.book.summary.length) setLiveText(text);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [open]);
 
   const results = useMemo(() => {
     const q = query.trim();
@@ -170,27 +158,7 @@ export default function Library() {
       )}
 
       {open && (
-        <div className="reader-backdrop" onClick={() => setOpen(null)}>
-          <article className="reader" onClick={(e) => e.stopPropagation()}>
-            <button className="reader-close" onClick={() => setOpen(null)} aria-label="ပိတ်">
-              ✕
-            </button>
-            <span className="hall-tag">{open.hallName}</span>
-            <h2>{open.book.title}</h2>
-            {(liveText ?? open.book.summary)
-              .split(/\n+/)
-              .filter(Boolean)
-              .map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            <div className="attribution">
-              <span>မြန်မာ Wikipedia · CC BY-SA 4.0</span>
-              <a href={wikiUrl(open.book.title)} target="_blank" rel="noreferrer">
-                မူရင်း ဆောင်းပါး
-              </a>
-            </div>
-          </article>
-        </div>
+        <BookReader book={open.book} hallName={open.hallName} onClose={() => setOpen(null)} />
       )}
 
       {catalogue && (

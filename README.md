@@ -33,6 +33,14 @@ npm run fetch-books
 ဆောင်းပါးအစစ်များကို ဆွဲပြီး `data/books.json` ကို ပြန်ရေးသည်။
 Hall/category ပြောင်းလိုလျှင် script ထိပ်ပိုင်းရှိ `HALLS` ကို ပြင်ပါ။
 
+စာအုပ်တစ်အုပ်ချင်း၏ စာသားအပြည့်အစုံကို `public/books/<id>.json` တွင်
+သိမ်းထားပြီး စာအုပ်ဖွင့်မှသာ load လုပ်သည်။ Reader သည် page လှန်၍
+ဖတ်ရသော စာအုပ်ပုံစံဖြစ်သည်။ စာသားအပြည့် ပြန်ဆွဲရန်:
+
+```bash
+npm run fetch-fulltext
+```
+
 ## Controls
 
 - Desktop: WASD / arrow keys + mouse drag

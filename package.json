@@ -1,1 +1,25 @@
-{"dependencies":{"next":"^15.3.0","react":"^19.1.0","react-dom":"^19.1.0","three":"^0.180.0"},"devDependencies":{"@types/node":"^22.0.0","@types/react":"^19.1.0","@types/react-dom":"^19.1.0","@types/three":"^0.180.0","typescript":"^5.8.0"},"name":"shwe-library","private":true,"scripts":{"build":"next build","dev":"next dev","fetch-books":"node scripts/fetch-books.mjs","start":"next start"},"version":"1.0.0"}
+{
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "typescript": "^5.8.0"
+  },
+  "name": "shwe-library",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "fetch-books": "node scripts/fetch-books.mjs",
+    "start": "next start",
+    "fetch-fulltext": "node scripts/fetch-fulltext.mjs"
+  },
+  "version": "1.0.0"
+}
