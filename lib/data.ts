@@ -5,6 +5,7 @@ export interface Book {
   title: string;
   summary: string;
   length: number;
+  lang?: "my" | "en"; // source Wikipedia; absent = Burmese
 }
 
 export interface Hall {
@@ -16,8 +17,15 @@ export interface Hall {
 export const HALLS: Hall[] = raw.halls as Hall[];
 export const TOTAL_BOOKS = HALLS.reduce((n, h) => n + h.books.length, 0);
 
-export function wikiUrl(title: string): string {
-  return "https://my.wikipedia.org/wiki/" + encodeURIComponent(title.replace(/ /g, "_"));
+export function wikiUrl(book: Book): string {
+  const host = book.lang === "en" ? "en.wikipedia.org" : "my.wikipedia.org";
+  return `https://${host}/wiki/` + encodeURIComponent(book.title.replace(/ /g, "_"));
+}
+
+export function sourceLabel(book: Book): string {
+  return book.lang === "en"
+    ? "English Wikipedia · CC BY-SA 4.0"
+    : "မြန်မာ Wikipedia · CC BY-SA 4.0";
 }
 
 // Full article text ships with the site as a static file per book

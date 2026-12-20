@@ -19,7 +19,8 @@
     "dev": "next dev",
     "fetch-books": "node scripts/fetch-books.mjs",
     "start": "next start",
-    "fetch-fulltext": "node scripts/fetch-fulltext.mjs"
+    "fetch-fulltext": "node scripts/fetch-fulltext.mjs",
+    "fetch-programming": "node scripts/fetch-programming.mjs"
   },
   "version": "1.0.0"
 }

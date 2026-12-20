@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { fetchBookText, wikiUrl, type Book } from "@/lib/data";
+import { fetchBookText, wikiUrl, sourceLabel, type Book } from "@/lib/data";
 import { parseBlocks, paginate, myNum, type Block } from "@/lib/paginate";
 
 interface Props {
@@ -80,11 +80,11 @@ export default function BookReader({ book, hallName, onClose }: Props) {
   const pages = useMemo(() => {
     if (!text) return [];
     return paginate(
-      parseBlocks(book.title, hallName, text),
+      parseBlocks(book.title, hallName, text, sourceLabel(book)),
       metrics.charsPerLine,
       metrics.linesPerPage
     );
-  }, [text, book.title, hallName, metrics]);
+  }, [text, book, hallName, metrics]);
 
   const perView = metrics.spread ? 2 : 1;
   const viewCount = Math.max(1, Math.ceil(pages.length / perView));
@@ -221,7 +221,7 @@ export default function BookReader({ book, hallName, onClose }: Props) {
           >
             ›
           </button>
-          <a href={wikiUrl(book.title)} target="_blank" rel="noreferrer" className="book-src">
+          <a href={wikiUrl(book)} target="_blank" rel="noreferrer" className="book-src">
             မူရင်း
           </a>
         </div>

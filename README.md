@@ -1,6 +1,7 @@
 # ရွှေစာကြည့်တိုက် (Shwe Library)
 
 မြန်မာ Wikipedia (my.wikipedia.org) ဆောင်းပါးများကို စာအုပ်အဖြစ်
+(ပရိုဂရမ်မင်း hall တွင် English Wikipedia ဆောင်းပါးများလည်း ပါဝင်သည်)
 လမ်းလျှောက်ဖတ်နိုင်သော 3D စာကြည့်တိုက်။ Next.js + TypeScript + Three.js။
 
 ## Run
@@ -41,6 +42,15 @@ Hall/category ပြောင်းလိုလျှင် script ထိပ်�
 npm run fetch-fulltext
 ```
 
+ပရိုဂရမ်မင်း hall (မြန်မာ + English Wikipedia) ကို ပြန်ဆွဲရန်:
+
+```bash
+npm run fetch-programming
+```
+
+`fetch-books` ကို ပြန် run လျှင် ပရိုဂရမ်မင်း hall ပျောက်သွားမည်ဖြစ်သောကြောင့်
+နောက်မှ `fetch-programming` ကို ပြန် run ပါ။
+
 ## Controls
 
 - Desktop: WASD / arrow keys + mouse drag
@@ -49,4 +59,4 @@ npm run fetch-fulltext
 
 ## License
 
-ဆောင်းပါးစာသားများ — မြန်မာ Wikipedia, CC BY-SA 4.0။
+ဆောင်းပါးစာသားများ — မြန်မာ / English Wikipedia, CC BY-SA 4.0။

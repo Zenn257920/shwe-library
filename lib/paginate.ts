@@ -11,7 +11,7 @@ const HEADING = /^(={2,6})\s*(.+?)\s*\1\s*$/;
 // Sections that are usually empty shells in plain-text extracts.
 const DROP_SECTIONS = /^(ကိုးကား|ရည်ညွှန်းချက်များ|ပြင်ပလင့်ခ်များ|ပြင်ပလင့်ခ်များ|References|External links|See also|ဆက်စပ်ဆောင်းပါးများ)$/;
 
-export function parseBlocks(title: string, hallName: string, text: string): Block[] {
+export function parseBlocks(title: string, hallName: string, text: string, attribution = "မြန်မာ Wikipedia · CC BY-SA 4.0"): Block[] {
   const blocks: Block[] = [{ kind: "title", text: title }];
   if (hallName) blocks.push({ kind: "heading", text: hallName, level: 6 });
   let dropping = false;
@@ -30,7 +30,7 @@ export function parseBlocks(title: string, hallName: string, text: string): Bloc
       text: line.replace(/^\*\s*/, "• ").replace(/\*\*/g, ""),
     });
   }
-  blocks.push({ kind: "attribution", text: "မြန်မာ Wikipedia · CC BY-SA 4.0" });
+  blocks.push({ kind: "attribution", text: attribution });
   return blocks;
 }
 
@@ -41,7 +41,7 @@ function effLen(s: string): number {
 
 function splitPara(text: string, maxChars: number): string[] {
   if (effLen(text) <= maxChars) return [text];
-  const sentences = text.split(/(?<=။)\s*/).filter(Boolean);
+  const sentences = text.split(/(?<=။)\s*|(?<=\.)\s+(?=[A-Z0-9"“(])/).filter(Boolean);
   const chunks: string[] = [];
   let cur = "";
   const push = () => {

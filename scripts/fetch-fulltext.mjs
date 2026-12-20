@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import https from "node:https";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const API = "https://my.wikipedia.org/w/api.php";
+const apiFor = (lang) => `https://${lang === "en" ? "en" : "my"}.wikipedia.org/w/api.php`;
 const UA = {
   "User-Agent": "ShweLibrary/1.0 (educational project; Burmese 3D library)",
   Accept: "application/json",
@@ -38,7 +38,7 @@ function getJson(url) {
   });
 }
 
-async function fetchFullText(title) {
+async function fetchFullText(title, lang) {
   const params = new URLSearchParams({
     action: "query",
     format: "json",
@@ -51,7 +51,7 @@ async function fetchFullText(title) {
   for (let attempt = 0; attempt < 8; attempt++) {
     let res;
     try {
-      res = await getJson(`${API}?${params}`);
+      res = await getJson(`${apiFor(lang)}?${params}`);
     } catch {
       await sleep(3000 * (attempt + 1));
       continue;
@@ -117,7 +117,7 @@ const queue = [...missing];
 async function worker() {
   while (queue.length) {
     const book = queue.shift();
-    const got = await fetchFullText(book.title);
+    const got = await fetchFullText(book.title, book.lang);
     if (got) {
       writeFileSync(
         join(outDir, book.id + ".json"),
